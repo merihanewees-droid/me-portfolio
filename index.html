@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merihan Ewees — Medical Content Writer & Pharmacist</title>
+<meta name="description" content="SEO-optimized medical content for pharma brands, clinics, and healthcare companies. Clinically accurate. Patient-friendly. Results-driven.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     DESIGN SYSTEM
+  ============================================ */
+  :root {
+    --ink:       #0f1117;
+    --ink-soft:  #3a3d48;
+    --ink-faint: #7b7f8c;
+    --ivory:     #f8f6f1;
+    --ivory-mid: #ede9e0;
+    --ivory-dark:#ddd9ce;
+    --sage:      #5a7a68;
+    --sage-light:#8dab98;
+    --sage-pale: #ddeae3;
+    --rust:      #b85c38;
+    --rust-light:#e07d58;
+    --rust-pale: #f5e6df;
+    --gold:      #c8a96e;
+    --gold-pale: #f5f0e6;
+    --white:     #ffffff;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --r-sm: 8px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 40px;
+    --shadow-soft: 0 2px 20px rgba(15,17,23,0.06);
+    --shadow-card: 0 4px 32px rgba(15,17,23,0.09);
+    --shadow-lift: 0 12px 48px rgba(15,17,23,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ============================================
+     TYPOGRAPHY
+  ============================================ */
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
+
+  .display-xl {
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .display-lg {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .display-md {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.25;
+  }
+
+  .lead {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.75;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  em { font-style: italic; color: var(--rust); }
+
+  /* ============================================
+     LAYOUT
+  ============================================ */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+  }
+  .container--narrow { max-width: 760px; }
+  .container--wide   { max-width: 1280px; }
+
+  section { padding: clamp(4rem, 10vw, 8rem) 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================
+     NAV
+  ============================================ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248,246,241,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--ivory-dark);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-soft); }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--white) !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rust) !important; color: var(--white) !important; }
+
+  .nav-mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-mobile-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .nav-mobile-toggle { display: flex; }
+  }
+
+  /* ============================================
+     HERO
+  ============================================ */
+  #hero {
+    padding-top: calc(64px + clamp(4rem, 10vw, 7rem));
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(90,122,104,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(184,92,56,0.05) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--sage-pale);
+    border: 1px solid var(--sage-light);
+    color: var(--sage);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-headline { margin-bottom: 1.5rem; }
+  .hero-headline .line { display: block; }
+  .hero-headline .accent {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-proof {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--ivory-dark);
+  }
+
+  .proof-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .proof-item span {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-ticker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    color: var(--ivory-mid);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.6rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: ticker 30s linear infinite;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-dot { color: var(--rust); margin: 0 0.3rem; }
+
+  /* ============================================
+     BUTTONS
+  ============================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 100px;
+    padding: 0.75rem 1.75rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    background: var(--rust);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(184,92,56,0.3);
+  }
+  .btn-primary:hover {
+    background: #9f4e2e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(184,92,56,0.4);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ivory-dark);
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+  }
+  .btn-sage {
+    background: var(--sage);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(90,122,104,0.25);
+  }
+  .btn-sage:hover {
+    background: #4a6856;
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--rust);
+    padding: 0;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+  }
+  .btn-ghost::after { content: ' →'; }
+  .btn-ghost:hover { gap: 0.8rem; }
+
+  /* ============================================
+     SECTION HEADERS
+  ============================================ */
+  .section-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .section-header .label { margin-bottom: 0.75rem; }
+  .section-header h2 { margin-bottom: 1rem; }
+  .section-header p {
+    max-width: 540px;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .section-header.center { text-align: center; }
+  .section-header.center p { margin: 0 auto; }
+
+  /* ============================================
+     DIVIDER
+  ============================================ */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--ivory-dark);
+  }
+  .divider-ornament {
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--ivory-dark);
+    font-size: 1.2rem;
+    letter-spacing: 0.4rem;
+  }
+
+  /* ============================================
+     ABOUT
+  ============================================ */
+  #about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(3rem, 8vw, 6rem);
+    align-items: start;
+  }
+
+  .about-sticky { position: sticky; top: 88px; }
+
+  .about-visual {
+    background: linear-gradient(135deg, var(--sage-pale) 0%, var(--ivory-mid) 100%);
+    border-radius: var(--r-lg);
+    padding: 2.5rem;
+    border: 1px solid var(--ivory-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: var(--rust-pale);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .about-initials {
+    width: 72px; height: 72px;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .about-role {
+    font-size: 0.82rem;
+    color: var(--sage);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .stat-pill {
+    background: var(--white);
+    border: 1px solid var(--ivory-dark);
+    border-radius: var(--r-sm);
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .stat-pill strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--rust);
+  }
+  .stat-pill small {
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  .about-content h2 { margin-bottom: 1.5rem; }
+  .about-content p { color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .about-content p:last-of-type { margin-bottom: 2rem; }
+
+  .trust-note {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-top: 2rem;
+  }
+  .trust-note strong { color: var(--ink); }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-sticky { position: static; }
+  }
+
+  /* ============================================
+     PILLARS
+  ============================================ */
+  #pillars {
+    background: var(--ink);
+    color: var(--ivory);
+    padding: clamp(3rem, 7vw, 5.5rem) 0;
+  }
+  #pillars .label { color: var(--sage-light); }
+  #pillars .display-lg { color: var(--ivory); margin-bottom: 0.5rem; }
+  #pillars .display-lg em { color: var(--rust-light); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .pillar-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--r-md);
+    padding: 1.75rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pillar-card:hover {
+    border-color: rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .pillar-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .pillar-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .pillar-card p {
+    font-size: 0.85rem;
+    color: rgba(237,233,224,0.6);
+    line-height: 1.65;
+  }
+
+  /* ============================================
+     SERVICES
+  ============================================ */
+  #services { background: var(--ivory); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--ivory-dark);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-card.featured {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+  .service-card.featured h3 { color: var(--ivory); }
+  .service-card.featured p { color: rgba(237,233,224,0.7); }
+  .service-card.featured .service-price { color: var(--gold); }
+  .service-card.featured .service-badge { background: var(--rust); color: var(--white); }
+
+  .service-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .service-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--ivory);
+    color: var(--ink-soft);
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid var(--ivory-dark);
+  }
+  .service-card.featured .service-tag {
+    background: rgba(255,255,255,0.08);
+    color: rgba(237,233,224,0.7);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .service-price {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--rust);
+    font-weight: 400;
+  }
+  .service-badge {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--rust-pale);
+    color: var(--rust);
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+  }
+
+  /* ============================================
+     WORK / SAMPLES
+  ============================================ */
+  #work { background: var(--white); }
+
+  .work-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .work-tab {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--ivory-dark);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .work-tab:hover, .work-tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .case-studies { display: flex; flex-direction: column; gap: 2rem; }
+
+  .case-card {
+    background: var(--ivory);
+    border: 1px solid var(--ivory-dark);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: box-shadow 0.25s;
+  }
+  .case-card:hover { box-shadow: var(--shadow-card); }
+
+  .case-header {
+    padding: 1.75rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--ivory-dark);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: var(--white);
+  }
+  .case-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+  }
+  .case-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .case-meta {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+  .case-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: flex-start; }
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    background: var(--ivory-mid);
+    color: var(--ink-soft);
+    border: 1px solid var(--ivory-dark);
+  }
+  .tag.sage { background: var(--sage-pale); color: var(--sage); border-color: rgba(90,122,104,0.2); }
+  .tag.rust { background: var(--rust-pale); color: var(--rust); border-color: rgba(184,92,56,0.2); }
+
+  .case-body { padding: 1.75rem 2rem; }
+
+  .case-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .fact {
+    background: var(--white);
+    border-radius: var(--r-sm);
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--ivory-dark);
+  }
+  .fact-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.3rem;
+  }
+  .fact-value {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .case-excerpt {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    border-left: 3px solid var(--ivory-dark);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .case-card:hover .case-excerpt { border-color: var(--rust); }
+
+  .case-outcome {
+    background: var(--sage-pale);
+    border-radius: var(--r-sm);
+    padding: 1rem 1.25rem;
+    font-size: 0.86rem;
+    color: var(--sage);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .case-outcome::before { content: '✓'; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ============================================
+     CONFIDENCE STRIP
+  ============================================ */
+  #confidence {
+    background: var(--rust-pale);
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    border-top: 1px solid rgba(184,92,56,0.12);
+    border-bottom: 1px solid rgba(184,92,56,0.12);
+  }
+
+  .conf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+  .conf-item { }
+  .conf-item .icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+  .conf-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .conf-item p {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ============================================
+     TESTIMONIAL PLACEHOLDER
+  ============================================ */
+  #social-proof { background: var(--ivory); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--ivory-dark);
+    border-radius: var(--r-lg);
+    padding: 1.75rem;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: var(--ivory-mid);
+    position: absolute;
+    top: 0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    border-top: 1px solid var(--ivory-dark);
+   
+    padding-top: 1rem;
+  }
+  .author-avatar {
+    width: 38px; height: 38px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink);
+    display: block;
+    line-height: 1.3;
+  }
+  .author-role {
+    font-size: 0.75rem;
+ 
+    color: var(--ink-faint);
+  }
+  .testimonial-placeholder {
+    background: var(--ivory);
+    border: 1.5px dashed var(--ivory-dark);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .testimonial-placeholder p {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+  .testimonial-placeholder strong {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================
+     BACKGROUND / CREDENTIALS
+  ============================================ */
+  #credentials { background: var(--white); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sage), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 5px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--sage);
+    transform: translateX(-4px);
+  }
+
+  .timeline-year {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.1rem;
+  }
+  .timeline-org {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .skill-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    background: var(--ivory);
+    color: var(--ink-soft);
+    border: 1px solid var(--ivory-dark);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: var(--sage-pale);
+    color: var(--sage);
+    border-color: var(--sage-light);
+  }
+
+  /* ============================================
+     CTA
+  ============================================ */
+  #cta {
+    background: var(--ink);
+    color: var(--ivory);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: -60%; left: -20%;
+    width: 80vw; height: 80vw;
+    max-width: 700px; max-height: 700px;
+    background: radial-gradient(circle, rgba(90,122,104,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #cta::after {
+    content: '';
+    position: absolute;
+    bottom: -40%; right: -10%;
+    width: 60vw; height: 60vw;
+    max-width: 500px; max-height: 500px;
+    background: radial-gradient(circle, rgba(184,92,56,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  #cta .label { color: var(--sage-light); }
+  #cta .display-lg {
+    color: var(--white);
+    margin: 0.75rem 0 1.25rem;
+  }
+  #cta .display-lg em { color: var(--rust-light); }
+  #cta .lead {
+    color: rgba(237,233,224,0.65);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-cta-primary {
+    background: var(--rust);
+    color: var(--white);
+    box-shadow: 0 8px 32px rgba(184,92,56,0.4);
+    font-size: 1rem;
+    padding: 0.9rem 2.25rem;
+  }
+  .btn-cta-primary:hover {
+    background: #9f4e2e;
+    box-shadow: 0 12px 40px rgba(184,92,56,0.5);
+    transform: translateY(-2px);
+  }
+  .btn-cta-outline {
+    background: transparent;
+    color: var(--ivory);
+    border: 1.5px solid rgba(237,233,224,0.25);
+    font-size: 1rem;
+    padding: 0.9rem 2.25rem;
+  }
+  .btn-cta-outline:hover {
+    border-color: rgba(237,233,224,0.6);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .cta-process {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+  }
+  .process-step { }
+  .step-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 0.35rem;
+  }
+  .process-step h4 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+  }
+  .process-step p {
+    font-size: 0.8rem;
+    color: rgba(237,233,224,0.5);
+    line-height: 1.6;
+  }
+
+  /* ============================================
+     FOOTER
+  ============================================ */
+  footer {
+    background: #080a0d;
+    color: rgba(237,233,224,0.4);
+    padding: 2rem 0;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  footer a { color: rgba(237,233,224,0.5); text-decoration: none; }
+  footer a:hover { color: var(--rust-light); }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ============================================
+     SCROLL ANIMATIONS
+  ============================================ */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+
+  /* ============================================
+     ARABIC TYPOGRAPHY
+  ============================================ */
+  .arabic-title {
+    font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    font-weight: 500;
+    unicode-bidi: embed;
+  }
+  .arabic-title bdi[lang="en"] {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--rust);
+    unicode-bidi: isolate;
+    direction: ltr;
+    display: inline-block;
+    vertical-align: baseline;
+  }
+  .arabic-excerpt {
+    font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+    font-size: 1rem;
+    line-height: 2.1;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0;
+    border-left: none !important;
+    border-right: 3px solid var(--ivory-dark);
+    padding-left: 0 !important;
+    padding-right: 1.25rem;
+    unicode-bidi: embed;
+  }
+  .case-card:hover .arabic-excerpt { border-right-color: var(--rust); }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Merihan<span>.</span></a>
+    
+    <ul class="nav-links">
+      <li><a href="#about">The Pharmacist</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#credentials">Background</a></li>
+      <li><a href="mailto:merihanewees@gmail.com" class="nav-cta">Work With Me</a></li>
+    </ul>
+
+    <button class="nav-mobile-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-badge fade-up">Available for freelance projects</div>
+    
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <h1 class="display-xl hero-headline fade-up delay-1">
+          <span class="line">I help healthcare brands</span>
+          <span class="line">turn complex medicine into</span>
+          <span class="line accent">content people trust.</span>
+        </h1>
+        
+        <p class="lead hero-sub fade-up delay-2">
+          I'm Merihan — a <strong>pharmacist and medical content writer</strong> who creates SEO-optimized health content in Arabic and English. If your audience needs to understand something medical, I'll make sure they actually do.
+        </p>
+
+        <div class="hero-actions fade-up delay-3">
+          <a href="mailto:merihanewees@gmail.com" class="btn btn-primary">✉ Email Me Now</a>
+          <a href="https://wa.me/201144062575" class="btn btn-secondary">💬 WhatsApp Me</a>
+          <a href="#work" class="btn btn-ghost">See My Work</a>
+        </div>
+
+        <div class="hero-proof fade-up delay-4">
+          <div class="proof-item">
+            <strong>8+</strong>
+            <span>Published Articles</span>
+          </div>
+          <div class="proof-item">
+            <strong>3</strong>
+            <span>Client Verticals</span>
+          </div>
+          <div class="proof-item">
+            <strong>2</strong>
+            <span>Languages</span>
+          </div>
+          <div class="proof-item">
+            <strong>Rx</strong>
+            <span>Pharmacy Degree</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ticker fade-up delay-5">
+    <div class="ticker-track">
+      <span>Medical Blogging</span> <span class="ticker-dot">•</span>
+      <span>Arabic SEO</span> <span class="ticker-dot">•</span>
+      <span>Patient Education</span> <span class="ticker-dot">•</span>
+      <span>Pharma Content</span> <span class="ticker-dot">•</span>
+      <span>HCP Communications</span> <span class="ticker-dot">•</span>
+      <span>Wound Care</span> <span class="ticker-dot">•</span>
+      <span>Clinical Accuracy</span> <span class="ticker-dot">•</span>
+      <span>Brand Voice</span> <span class="ticker-dot">•</span>
+      <span>Health & Wellness</span> <span class="ticker-dot">•</span>
+      <span>Medical Blogging</span> <span class="ticker-dot">•</span>
+      <span>Arabic SEO</span> <span class="ticker-dot">•</span>
+      <span>Patient Education</span> <span class="ticker-dot">•</span>
+      <span>Pharma Content</span> <span class="ticker-dot">•</span>
+      <span>HCP Communications</span> <span class="ticker-dot">•</span>
+      <span>Wound Care</span> <span class="ticker-dot">•</span>
+      <span>Clinical Accuracy</span> <span class="ticker-dot">•</span>
+      <span>Brand Voice</span> <span class="ticker-dot">•</span>
+      <span>Health & Wellness</span> <span class="ticker-dot">•</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      
+      <div class="about-sticky">
+        <div class="about-visual fade-up">
+          <div class="about-initials">ME</div>
+          <h3 class="about-name">Merihan Ewees</h3>
+          <p class="about-role">Pharmacist & Content Writer</p>
+          
+          <div class="about-stats">
+            <div class="stat-pill">
+              <strong>English</strong>
+              <small>Professional</small>
+            </div>
+            <div class="stat-pill">
+              <strong>Arabic</strong>
+              <small>Native (SEO)</small>
+            </div>
+          </div>
+
+          <div class="trust-note">
+            <strong>Confidentiality Note:</strong> Many client projects are under NDA. Samples shown here represent my writing style and therapeutic expertise.
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-header fade-up">
+          <div class="label">A little about me</div>
+          <h2 class="display-lg">I'm not just a writer. <em>I'm a pharmacist</em> who writes.</h2>
+        </div>
+        
+        <p class="fade-up delay-1">
+          Most medical writers research the topic. I've <strong>lived it</strong>. I've dispensed medications, counselled patients face-to-face, reviewed drug therapy plans in hospitals, and trained at a poison control center. I understand medicine the way your readers need to — clearly, accurately, and without the jargon.
+        </p>
+
+        <p class="fade-up delay-2">
+          I started writing because I kept seeing the same problem: healthcare brands publishing content that was either too clinical to connect with patients, or too vague to be trusted by professionals. I write content that works for both.
+        </p>
+
+        <p class="fade-up delay-3">
+          Whether you need a patient-friendly blog post, an Arabic SEO article, a pharma product piece, or an HCP communication — I deliver content that's <strong>clinically accurate, brand-aligned, and genuinely readable.</strong>
+        </p>
+
+        <div class="grid-2" style="margin-top: 3rem;">
+          <div class="pillar-card fade-up delay-1" style="background:var(--ivory); border-color: var(--ivory-dark);">
+            <span class="pillar-icon">🔬</span>
+            <h3 style="color:var(--ink);">Clinically Accurate</h3>
+            <p style="color:var(--ink-soft);">Every claim is backed by guidelines or peer-reviewed sources. No guessing.</p>
+          </div>
+          <div class="pillar-card fade-up delay-2" style="background:var(--ivory); border-color: var(--ivory-dark);">
+            <span class="pillar-icon">🌐</span>
+            <h3 style="color:var(--ink);">Arabic SEO Native</h3>
+            <p style="color:var(--ink-soft);">I write Arabic from scratch — not translated. Keywords feel natural, not forced.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">What I offer</div>
+      <h2 class="display-lg">Services & <em>Pricing</em></h2>
+      <p>Here's exactly what you can hire me for. All prices are starting points — final quotes depend on length, research depth, and language.</p>
+    </div>
+
+    <div class="services-grid">
+      
+      <div class="service-card fade-up delay-1">
+        <span class="service-icon">📝</span>
+        <h3>Health Blog Articles</h3>
+        <p>SEO-optimized, evidence-based blog posts for healthcare brands, clinics, and wellness platforms.</p>
+        <div class="service-tags">
+          <span class="service-tag">SEO</span>
+          <span class="service-tag">Patient-Facing</span>
+        </div>
+        <div class="service-price">Starting from $25/article</div>
+      </div>
+
+      <div class="service-card featured fade-up delay-2">
+        <div class="service-badge">Most Requested</div>
+        <span class="service-icon">🌐</span>
+        <h3>Arabic Medical Content</h3>
+        <p>Native Arabic health content — blog posts, SEO articles, social media copy — written fresh. Not translated.</p>
+        <div class="service-tags">
+          <span class="service-tag">Native Arabic</span>
+          <span class="service-tag">MENA SEO</span>
+        </div>
+        <div class="service-price">Starting from $20/article</div>
+      </div>
+
+      <div class="service-card fade-up delay-3">
+        <span class="service-icon">💊</span>
+        <h3>Pharma & OTC Content</h3>
+        <p>Product articles, branded content, and patient-facing materials. Regulatory-aware copy that builds trust.</p>
+        <div class="service-tags">
+          <span class="service-tag">Pharma</span>
+          <span class="service-tag">Regulatory</span>
+        </div>
+        <div class="service-price">Starting from $30/article</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="label">Real published work</div>
+      <h2 class="display-lg">Content that <em>performs</em></h2>
+      <p>These excerpts are taken directly from published articles. What you read below is exactly what went live.</p>
+    </div>
+
+    <div class="case-studies">
+
+      <div class="case-card fade-up">
+        <div class="case-header">
+          <div>
+            <div class="case-number">01 — Healthcare & Patient Education</div>
+            <h3 class="case-title">Medical Center or Hospital: Which Is the Right Choice for You?</h3>
+            <div class="case-meta">Healthcare client (UAE) · SEO blog · Patient-facing</div>
+          </div>
+          <div class="case-tags">
+            <span class="tag sage">UAE Healthcare</span>
+            <span class="tag">Confidential Client</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-facts">
+            <div class="fact">
+              <div class="fact-label">Goal</div>
+              <div class="fact-value">Improve patient literacy & local SEO</div>
+            </div>
+            <div class="fact">
+              <div class="fact-label">Tone</div>
+              <div class="fact-value">Authoritative & Reassuring</div>
+            </div>
+          </div>
+          <div class="case-excerpt">
+            "In reality, many conditions that send people rushing to the emergency room can be safely and efficiently managed in a fully equipped medical center, saving time, reducing costs, and avoiding unnecessary stress."
+          </div>
+          <div class="case-outcome">Published on a major UAE healthcare group website.</div>
+        </div>
+      </div>
+
+      <div class="case-card fade-up">
+        <div class="case-header">
+          <div>
+            <div class="case-number">04 — Arabic Content</div>
+            <h3 class="case-title arabic-title" dir="rtl">
+              مركز طبي في مطار دبي: كيف يغيّر تجربة السفر؟ (مقالة <bdi>SEO</bdi>)
+            </h3>
+            <div class="case-meta">UAE Healthcare Client · Arabic SEO Blog · Travel Health</div>
+          </div>
+          <div class="case-tags">
+            <span class="tag sage">Arabic SEO</span>
+            <span class="tag">Confidential</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-facts">
+            <div class="fact">
+              <div class="fact-label">Audience</div>
+              <div class="fact-value">Travelers & Residents</div>
+            </div>
+            <div class="fact">
+              <div class="fact-label">Goal</div>
+              <div class="fact-value">Search Visibility & Brand Awareness</div>
+            </div>
+          </div>
+          <div class="case-excerpt arabic-excerpt" dir="rtl">
+            مطارات دبي لا تتوقف، ملايين المسافرين يعبرونها يومياً قادمين من بيئات مختلفة. الجسم لا يتكيف دائماً بالسرعة ذاتها؛ الإجهاد، وفارق التوقيت، وضغط الهواء، كلها عوامل تجعل ظهور أعراض مفاجئة أمراً وارداً. المركز الطبي يقع داخل مبنى الركاب مباشرة ليُغلق هذه الفجوة: رعاية طبية متكاملة في الموقع دون الحاجة لمغادرة المطار.
+          </div>
+          <div class="case-outcome">Optimized for high-intent keywords like "مركز طبي قريب" and "مطار دبي".</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <div class="label">Ready to work together?</div>
+      <h2 class="display-lg">Ready to create content<br>your audience <em>actually trusts?</em></h2>
+      <p class="lead">Tell me what you need — a blog post, an Arabic SEO article, or a full content plan. I'll get back to you within 24 hours.</p>
+      
+      <div class="cta-actions">
+        <a href="mailto:merihanewees@gmail.com" class="btn btn-cta-primary">✉ Email Me — merihanewees@gmail.com</a>
+        <a href="https://wa.me/201144062575" class="btn btn-cta-outline">💬 Message Me on WhatsApp</a>
+      </div>
+
+      <div class="cta-process">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h4>You reach out</h4>
+          <p>Tell me what you need, your topic, and your target audience.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h4>I send a quote</h4>
+          <p>Clear pricing, timeline, and deliverables — no surprises.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h4>I write & deliver</h4>
+          <p>Researched, fact-checked, and ready to publish.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <h4>Publish with Confidence</h4>
+          <p>Content your audience trusts and your brand is proud of.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Merihan Emad Ewees — Medical Content Writer · Pharmacist · Arabic &amp; English</div>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="mailto:merihanewees@gmail.com">merihanewees@gmail.com</a>
+        <a href="https://linkedin.com/in/merihan-ewees-24bb2b285" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
